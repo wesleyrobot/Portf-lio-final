@@ -1,0 +1,4365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wesley Aparecido Costa | Desenvolvedor Full-Stack & Analista de QA</title>
+    <meta name="description"
+        content="Desenvolvedor Full-Stack e Analista de QA especializado em sistemas de IA conversacional, automação e qualidade de software.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark-bg: #0f172a;
+            --light-bg: #f8f9fa;
+            --text-dark: #1e293b;
+            --text-light: #94a3b8;
+            --success: #10b981;
+            --terminal-green: #00ff00;
+            
+            /* Light mode (padrão) */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-dark-section: #2a2a2a;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        /* HACKER MODE */
+        [data-theme="hacker"] {
+            --bg-primary: #000000;
+            --bg-secondary: #001100;
+            --bg-dark-section: #001a00;
+            --text-primary: #00ff00;
+            --text-secondary: #00cc00;
+            --border-color: rgba(0, 255, 0, 0.3);
+            --card-bg: #001100;
+            --card-shadow: rgba(0, 255, 0, 0.2);
+            --primary-color: #00ff00;
+            --secondary-color: #00cc00;
+            --accent-color: #00ff00;
+        }
+
+        [data-theme="hacker"] body {
+            background: #000000;
+            color: #00ff00;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        [data-theme="hacker"] * {
+            border-color: rgba(0, 255, 0, 0.3) !important;
+        }
+
+        [data-theme="hacker"] .tech-icon-card,
+        [data-theme="hacker"] .site-card,
+        [data-theme="hacker"] .project-list-item {
+            background: #001100 !important;
+            border: 2px solid #00ff00 !important;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3) !important;
+        }
+
+        [data-theme="hacker"] h1,
+        [data-theme="hacker"] h2,
+        [data-theme="hacker"] h3,
+        [data-theme="hacker"] h4 {
+            color: #00ff00 !important;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        [data-theme="hacker"] .terminal-highlight {
+            color: #00ffff !important;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        /* Matrix Rain Effect */
+        #matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        [data-theme="hacker"] #matrix-rain {
+            opacity: 0.15;
+        }
+
+        /* Hacker Mode Access Granted */
+        .access-granted {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #000000;
+            border: 3px solid #00ff00;
+            padding: 40px 60px;
+            z-index: 10001;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.5);
+        }
+
+        .access-granted.show {
+            animation: accessGranted 2s ease-out forwards;
+        }
+
+        @keyframes accessGranted {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .access-granted-text {
+            color: #00ff00;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        /* Glitch Effect */
+        [data-theme="hacker"] .glitch {
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+            }
+            92% {
+                text-shadow: 
+                    -2px 0 #00ff00,
+                    2px 0 #00ffff,
+                    0 0 10px rgba(0, 255, 0, 0.8);
+                transform: translate(-2px, 0);
+            }
+            94% {
+                text-shadow: 
+                    2px 0 #00ff00,
+                    -2px 0 #00ffff,
+                    0 0 10px rgba(0, 255, 0, 0.8);
+                transform: translate(2px, 0);
+            }
+            96% {
+                text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+                transform: translate(0, 0);
+            }
+        }
+
+        /* Chatbot */
+        .chatbot-button {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .chatbot-button svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 170px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px var(--card-shadow);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-container.show {
+            display: flex;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        [data-theme="hacker"] .chatbot-header {
+            background: #001100;
+            border-bottom: 2px solid #00ff00;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-size: 18px;
+            color: white !important;
+            text-shadow: none !important;
+        }
+
+        .chatbot-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chatbot-message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .chatbot-message.bot {
+            align-self: flex-start;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        [data-theme="hacker"] .chatbot-message.bot {
+            background: #001100;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+        }
+
+        .chatbot-typing {
+            align-self: flex-start;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            display: none;
+        }
+
+        .chatbot-typing.show {
+            display: block;
+        }
+
+        .chatbot-typing span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .chatbot-typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .chatbot-typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .chatbot-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chatbot-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-send:active {
+            transform: scale(0.95);
+        }
+
+        .chatbot-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 15px 20px;
+        }
+
+        .chatbot-suggestion {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .chatbot-suggestion:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="hacker"] .chatbot-suggestion {
+            background: #001100;
+            border-color: #00ff00;
+            color: #00ff00;
+        }
+
+        [data-theme="hacker"] .chatbot-suggestion:hover {
+            background: #003300;
+        }
+
+        /* Cyber Cards 3D - Stack Tecnológico */
+        .container {
+            position: relative;
+            width: 190px;
+            height: 254px;
+            transition: 200ms;
+        }
+
+        .container:active {
+            width: 180px;
+            height: 245px;
+        }
+
+        #card {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            transition: 700ms;
+            background: linear-gradient(45deg, #1a1a1a, #262626);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="hacker"] #card {
+            background: linear-gradient(45deg, #001100, #002200);
+            border-color: rgba(0, 255, 0, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #prompt {
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 300ms ease-in-out;
+            position: absolute;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .title {
+            opacity: 0;
+            transition: 300ms ease-in-out;
+            position: absolute;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-align: center;
+            width: 100%;
+            padding-top: 30px;
+            background: linear-gradient(45deg, #00ffaa, #00a2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 170, 0.3));
+        }
+
+        [data-theme="hacker"] .title {
+            background: linear-gradient(45deg, #00ff00, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 0 15px;
+        }
+
+        .highlight {
+            color: #00ffaa;
+            margin-left: 5px;
+            background: linear-gradient(90deg, #5c67ff, #ad51ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        [data-theme="hacker"] .highlight {
+            color: #00ff00;
+            background: linear-gradient(90deg, #00ff00, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-list {
+            position: absolute;
+            top: 80px;
+            left: 15px;
+            right: 15px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            list-style: none;
+            padding: 0;
+            font-size: 11px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-list li::before {
+            content: '▸ ';
+            color: #00ffaa;
+            margin-right: 5px;
+        }
+
+        [data-theme="hacker"] .card-list li::before {
+            color: #00ff00;
+        }
+
+        .glowing-elements {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .glow-1, .glow-2, .glow-3 {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(0, 255, 170, 0.3) 0%, rgba(0, 255, 170, 0) 70%);
+            filter: blur(15px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        [data-theme="hacker"] .glow-1,
+        [data-theme="hacker"] .glow-2,
+        [data-theme="hacker"] .glow-3 {
+            background: radial-gradient(circle at center, rgba(0, 255, 0, 0.3) 0%, rgba(0, 255, 0, 0) 70%);
+        }
+
+        .glow-1 { top: -20px; left: -20px; }
+        .glow-2 { top: 50%; right: -30px; transform: translateY(-50%); }
+        .glow-3 { bottom: -20px; left: 30%; }
+
+        .card-particles span {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #00ffaa;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        [data-theme="hacker"] .card-particles span {
+            background: #00ff00;
+        }
+
+        .tracker:hover ~ #card .title,
+        .tracker:hover ~ #card .subtitle,
+        .tracker:hover ~ #card .card-list {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tracker:hover ~ #card .glowing-elements div {
+            opacity: 1;
+        }
+
+        .tracker:hover ~ #card .card-particles span {
+            animation: particleFloat 2s infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(calc(var(--x, 0) * 30px), calc(var(--y, 0) * 30px)); opacity: 0; }
+        }
+
+        .card-particles span:nth-child(1) { --x: 1; --y: -1; top: 40%; left: 20%; }
+        .card-particles span:nth-child(2) { --x: -1; --y: -1; top: 60%; right: 20%; }
+        .card-particles span:nth-child(3) { --x: 0.5; --y: 1; top: 20%; left: 40%; }
+        .card-particles span:nth-child(4) { --x: -0.5; --y: 1; top: 80%; right: 40%; }
+        .card-particles span:nth-child(5) { --x: 1; --y: 0.5; top: 30%; left: 60%; }
+        .card-particles span:nth-child(6) { --x: -1; --y: 0.5; top: 70%; right: 60%; }
+
+        #card::before {
+            content: "";
+            background: radial-gradient(circle at center, rgba(0, 255, 170, 0.1) 0%, rgba(0, 162, 255, 0.05) 50%, transparent 100%);
+            filter: blur(20px);
+            opacity: 0;
+            width: 150%;
+            height: 150%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+        }
+
+        .tracker:hover ~ #card::before {
+            opacity: 0.8;
+        }
+
+        .tracker {
+            position: absolute;
+            z-index: 200;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .tracker:hover ~ #card #prompt {
+            opacity: 0;
+        }
+
+        .tracker:hover ~ #card {
+            filter: brightness(1.1);
+        }
+
+        .canvas {
+            perspective: 800px;
+            inset: 0;
+            z-index: 200;
+            position: absolute;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+            gap: 0;
+        }
+
+        .tr-1:hover ~ #card { transform: rotateX(20deg) rotateY(-10deg); }
+        .tr-2:hover ~ #card { transform: rotateX(20deg) rotateY(-5deg); }
+        .tr-3:hover ~ #card { transform: rotateX(20deg) rotateY(0deg); }
+        .tr-4:hover ~ #card { transform: rotateX(20deg) rotateY(5deg); }
+        .tr-5:hover ~ #card { transform: rotateX(20deg) rotateY(10deg); }
+        .tr-6:hover ~ #card { transform: rotateX(10deg) rotateY(-10deg); }
+        .tr-7:hover ~ #card { transform: rotateX(10deg) rotateY(-5deg); }
+        .tr-8:hover ~ #card { transform: rotateX(10deg) rotateY(0deg); }
+        .tr-9:hover ~ #card { transform: rotateX(10deg) rotateY(5deg); }
+        .tr-10:hover ~ #card { transform: rotateX(10deg) rotateY(10deg); }
+        .tr-11:hover ~ #card { transform: rotateX(0deg) rotateY(-10deg); }
+        .tr-12:hover ~ #card { transform: rotateX(0deg) rotateY(-5deg); }
+        .tr-13:hover ~ #card { transform: rotateX(0deg) rotateY(0deg); }
+        .tr-14:hover ~ #card { transform: rotateX(0deg) rotateY(5deg); }
+        .tr-15:hover ~ #card { transform: rotateX(0deg) rotateY(10deg); }
+        .tr-16:hover ~ #card { transform: rotateX(-10deg) rotateY(-10deg); }
+        .tr-17:hover ~ #card { transform: rotateX(-10deg) rotateY(-5deg); }
+        .tr-18:hover ~ #card { transform: rotateX(-10deg) rotateY(0deg); }
+        .tr-19:hover ~ #card { transform: rotateX(-10deg) rotateY(5deg); }
+        .tr-20:hover ~ #card { transform: rotateX(-10deg) rotateY(10deg); }
+        .tr-21:hover ~ #card { transform: rotateX(-20deg) rotateY(-10deg); }
+        .tr-22:hover ~ #card { transform: rotateX(-20deg) rotateY(-5deg); }
+        .tr-23:hover ~ #card { transform: rotateX(-20deg) rotateY(0deg); }
+        .tr-24:hover ~ #card { transform: rotateX(-20deg) rotateY(5deg); }
+        .tr-25:hover ~ #card { transform: rotateX(-20deg) rotateY(10deg); }
+
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 300ms;
+        }
+
+        #card:hover .card-glare {
+            opacity: 1;
+        }
+
+        .cyber-lines span {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(92, 103, 255, 0.2), transparent);
+        }
+
+        .cyber-lines span:nth-child(1) {
+            top: 20%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 3s linear infinite;
+        }
+
+        .cyber-lines span:nth-child(2) {
+            top: 40%;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: lineGrow 3s linear infinite 1s;
+        }
+
+        .cyber-lines span:nth-child(3) {
+            top: 60%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 3s linear infinite 2s;
+        }
+
+        .cyber-lines span:nth-child(4) {
+            top: 80%;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: lineGrow 3s linear infinite 1.5s;
+        }
+
+        [data-theme="hacker"] .cyber-lines span {
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+        }
+
+        .corner-elements span {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid rgba(92, 103, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="hacker"] .corner-elements span {
+            border-color: rgba(0, 255, 0, 0.3);
+        }
+
+        .corner-elements span:nth-child(1) { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+        .corner-elements span:nth-child(2) { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+        .corner-elements span:nth-child(3) { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+        .corner-elements span:nth-child(4) { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+        #card:hover .corner-elements span {
+            border-color: rgba(92, 103, 255, 0.8);
+            box-shadow: 0 0 10px rgba(92, 103, 255, 0.5);
+        }
+
+        [data-theme="hacker"] #card:hover .corner-elements span {
+            border-color: rgba(0, 255, 0, 0.8);
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .scan-line {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(92, 103, 255, 0.1), transparent);
+            transform: translateY(-100%);
+            animation: scanMove 2s linear infinite;
+        }
+
+        [data-theme="hacker"] .scan-line {
+            background: linear-gradient(to bottom, transparent, rgba(0, 255, 0, 0.1), transparent);
+        }
+
+        @keyframes lineGrow {
+            0% { transform: scaleX(0); opacity: 0; }
+            50% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(0); opacity: 0; }
+        }
+
+        @keyframes scanMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .noselect {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Ghost Animation - Footer */
+        #ghost {
+            position: relative;
+            scale: 0.8;
+            display: inline-block;
+        }
+
+        #red {
+            animation: upNDown infinite 0.5s;
+            position: relative;
+            width: 140px;
+            height: 140px;
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            grid-template-rows: repeat(14, 1fr);
+            grid-column-gap: 0px;
+            grid-row-gap: 0px;
+            grid-template-areas:
+                "a1  a2  a3  a4  a5  top0  top0  top0  top0  a10 a11 a12 a13 a14"
+                "b1  b2  b3  top1 top1 top1 top1 top1 top1 top1 top1 b12 b13 b14"
+                "c1 c2 top2 top2 top2 top2 top2 top2 top2 top2 top2 top2 c13 c14"
+                "d1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 d14"
+                "e1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 e14"
+                "f1 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 top3 f14"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4 top4"
+                "st0 st0 an4 st1 an7 st2 an10 an10 st3 an13 st4 an16 st5 st5"
+                "an1 an2 an3 an5 an6 an8 an9 an9 an11 an12 an14 an15 an17 an18";
+        }
+
+        @keyframes upNDown {
+            0%, 49% { transform: translateY(0px); }
+            50%, 100% { transform: translateY(-10px); }
+        }
+
+        #top0, #top1, #top2, #top3, #top4, #st0, #st1, #st2, #st3, #st4, #st5 {
+            background-color: red;
+        }
+
+        [data-theme="hacker"] #top0,
+        [data-theme="hacker"] #top1,
+        [data-theme="hacker"] #top2,
+        [data-theme="hacker"] #top3,
+        [data-theme="hacker"] #top4,
+        [data-theme="hacker"] #st0,
+        [data-theme="hacker"] #st1,
+        [data-theme="hacker"] #st2,
+        [data-theme="hacker"] #st3,
+        [data-theme="hacker"] #st4,
+        [data-theme="hacker"] #st5 {
+            background-color: #00ff00;
+        }
+
+        #top0 { grid-area: top0; }
+        #top1 { grid-area: top1; }
+        #top2 { grid-area: top2; }
+        #top3 { grid-area: top3; }
+        #top4 { grid-area: top4; }
+        #st0 { grid-area: st0; }
+        #st1 { grid-area: st1; }
+        #st2 { grid-area: st2; }
+        #st3 { grid-area: st3; }
+        #st4 { grid-area: st4; }
+        #st5 { grid-area: st5; }
+
+        #an1 { grid-area: an1; animation: flicker0 infinite 0.5s; }
+        #an18 { grid-area: an18; animation: flicker0 infinite 0.5s; }
+        #an2 { grid-area: an2; animation: flicker1 infinite 0.5s; }
+        #an17 { grid-area: an17; animation: flicker1 infinite 0.5s; }
+        #an3 { grid-area: an3; animation: flicker1 infinite 0.5s; }
+        #an16 { grid-area: an16; animation: flicker1 infinite 0.5s; }
+        #an4 { grid-area: an4; animation: flicker1 infinite 0.5s; }
+        #an15 { grid-area: an15; animation: flicker1 infinite 0.5s; }
+        #an6 { grid-area: an6; animation: flicker0 infinite 0.5s; }
+        #an12 { grid-area: an12; animation: flicker0 infinite 0.5s; }
+        #an7 { grid-area: an7; animation: flicker0 infinite 0.5s; }
+        #an13 { grid-area: an13; animation: flicker0 infinite 0.5s; }
+        #an9 { grid-area: an9; animation: flicker1 infinite 0.5s; }
+        #an10 { grid-area: an10; animation: flicker1 infinite 0.5s; }
+        #an8 { grid-area: an8; animation: flicker0 infinite 0.5s; }
+        #an11 { grid-area: an11; animation: flicker0 infinite 0.5s; }
+
+        @keyframes flicker0 {
+            0%, 49% { background-color: red; }
+            50%, 100% { background-color: transparent; }
+        }
+
+        @keyframes flicker1 {
+            0%, 49% { background-color: transparent; }
+            50%, 100% { background-color: red; }
+        }
+
+        [data-theme="hacker"] #an1,
+        [data-theme="hacker"] #an18,
+        [data-theme="hacker"] #an6,
+        [data-theme="hacker"] #an12,
+        [data-theme="hacker"] #an7,
+        [data-theme="hacker"] #an13,
+        [data-theme="hacker"] #an8,
+        [data-theme="hacker"] #an11 {
+            animation: flickerGreen0 infinite 0.5s;
+        }
+
+        [data-theme="hacker"] #an2,
+        [data-theme="hacker"] #an17,
+        [data-theme="hacker"] #an3,
+        [data-theme="hacker"] #an16,
+        [data-theme="hacker"] #an4,
+        [data-theme="hacker"] #an15,
+        [data-theme="hacker"] #an9,
+        [data-theme="hacker"] #an10 {
+            animation: flickerGreen1 infinite 0.5s;
+        }
+
+        @keyframes flickerGreen0 {
+            0%, 49% { background-color: #00ff00; }
+            50%, 100% { background-color: transparent; }
+        }
+
+        @keyframes flickerGreen1 {
+            0%, 49% { background-color: transparent; }
+            50%, 100% { background-color: #00ff00; }
+        }
+
+        #eye {
+            width: 40px;
+            height: 50px;
+            position: absolute;
+            top: 30px;
+            left: 10px;
+        }
+
+        #eye::before {
+            content: "";
+            background-color: white;
+            width: 20px;
+            height: 50px;
+            transform: translateX(10px);
+            display: block;
+            position: absolute;
+        }
+
+        #eye::after {
+            content: "";
+            background-color: white;
+            width: 40px;
+            height: 30px;
+            transform: translateY(10px);
+            display: block;
+            position: absolute;
+        }
+
+        #eye1 {
+            width: 40px;
+            height: 50px;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+        }
+
+        #eye1::before {
+            content: "";
+            background-color: white;
+            width: 20px;
+            height: 50px;
+            transform: translateX(10px);
+            display: block;
+            position: absolute;
+        }
+
+        #eye1::after {
+            content: "";
+            background-color: white;
+            width: 40px;
+            height: 30px;
+            transform: translateY(10px);
+            display: block;
+            position: absolute;
+        }
+
+        #pupil {
+            width: 20px;
+            height: 20px;
+            background-color: blue;
+            position: absolute;
+            top: 50px;
+            left: 10px;
+            z-index: 1;
+            animation: eyesMovement infinite 3s;
+        }
+
+        #pupil1 {
+            width: 20px;
+            height: 20px;
+            background-color: blue;
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            z-index: 1;
+            animation: eyesMovement infinite 3s;
+        }
+
+        @keyframes eyesMovement {
+            0%, 49% { transform: translateX(0px); }
+            50%, 99% { transform: translateX(10px); }
+            100% { transform: translateX(0px); }
+        }
+
+        #shadow {
+            background-color: black;
+            width: 140px;
+            height: 140px;
+            position: absolute;
+            border-radius: 50%;
+            transform: rotateX(80deg);
+            filter: blur(20px);
+            top: 80%;
+            animation: shadowMovement infinite 0.5s;
+        }
+
+        @keyframes shadowMovement {
+            0%, 49% { opacity: 0.5; }
+            50%, 100% { opacity: 0.2; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="%23667eea" opacity="0.3"/><circle cx="16" cy="16" r="4" fill="%23667eea"/></svg>') 16 16, auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Cursor no Hacker Mode */
+        [data-theme="hacker"] body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="8" y="8" width="16" height="16" fill="none" stroke="%2300ff00" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="%2300ff00"/></svg>') 16 16, auto;
+        }
+
+        a, button {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="%23667eea" opacity="0.5"/><circle cx="16" cy="16" r="6" fill="%23667eea"/></svg>') 16 16, pointer;
+        }
+
+        [data-theme="hacker"] a,
+        [data-theme="hacker"] button {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" fill="none" stroke="%2300ff00" stroke-width="3"/><rect x="12" y="12" width="8" height="8" fill="%2300ff00"/></svg>') 16 16, pointer;
+        }
+
+        /* Hacker Mode - Seções e fundos pretos */
+        [data-theme="hacker"] .gray,
+        [data-theme="hacker"] .light {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] .gray .header-center h3,
+        [data-theme="hacker"] .light .header-center h3 {
+            color: #00ff00 !important;
+        }
+
+        [data-theme="hacker"] .gray .header-center p,
+        [data-theme="hacker"] .light .header-center p {
+            color: #00cc00 !important;
+        }
+
+        [data-theme="hacker"] #designer-img,
+        [data-theme="hacker"] #coder-img,
+        [data-theme="hacker"] .designer-img,
+        [data-theme="hacker"] .coder-img {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] #designer-img img,
+        [data-theme="hacker"] #coder-img img {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] #designer-bg,
+        [data-theme="hacker"] #coder-bg {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] section {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] .dark {
+            background: #000000 !important;
+        }
+
+        [data-theme="hacker"] .skills-grid,
+        [data-theme="hacker"] .sites-grid,
+        [data-theme="hacker"] .contact-links {
+            background: transparent !important;
+        }
+
+        [data-theme="hacker"] .container.noselect {
+            background: #001100 !important;
+        }
+
+        /* Nome preto no tema hacker */
+        [data-theme="hacker"] .splash-name,
+        [data-theme="hacker"] .logo,
+        [data-theme="hacker"] #logo {
+            color: #000000 !important;
+            text-shadow: none !important;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 0.8s ease 3.5s forwards;
+        }
+
+        .splash-content {
+            text-align: center;
+        }
+
+        .splash-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 80px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+            letter-spacing: 2px;
+            overflow: hidden;
+            border-right: 3px solid #fff;
+            white-space: nowrap;
+            animation: typing 2s steps(13, end) 0.5s forwards, blink 0.75s step-end infinite;
+            width: 0;
+            display: inline-block;
+        }
+
+        .splash-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: #888;
+            margin-top: 20px;
+            opacity: 0;
+            letter-spacing: 1px;
+            animation: fadeIn 0.8s ease 2.5s forwards;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #fff;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                visibility: visible;
+            }
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .row {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .col-12 {
+            width: 100%;
+        }
+
+        /* Header */
+        #header {
+            padding: 30px 0;
+            position: relative;
+            opacity: 0;
+            top: -30px;
+            animation: slideDown 1s ease forwards;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px var(--card-shadow);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] #header {
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                top: 0;
+            }
+        }
+
+        .logo {
+            float: left;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            text-decoration: none;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+            position: relative;
+            padding: 5px 0;
+            animation: logoGradient 3s ease infinite;
+        }
+
+        @keyframes logoGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .logo:hover {
+            transform: scale(1.08) translateY(-2px);
+            filter: brightness(1.2) drop-shadow(0 4px 15px rgba(102, 126, 234, 0.4));
+        }
+
+        [data-theme="hacker"] .logo {
+            background: linear-gradient(135deg, #00ff00, #00ffaa, #00ff00);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hackerLogoGlow 2s ease infinite;
+            text-shadow: none;
+        }
+
+        @keyframes hackerLogoGlow {
+            0%, 100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 5px rgba(0, 255, 0, 0.5));
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 15px rgba(0, 255, 0, 0.8));
+            }
+        }
+
+        [data-theme="hacker"] .logo::after {
+            background: linear-gradient(90deg, #00ff00, #00ffaa);
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        /* Theme Toggle - Novo Modelo 3D */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle-tooltip {
+            font-size: 11px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle-container:hover .theme-toggle-tooltip {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+
+        [data-theme="hacker"] .theme-toggle-tooltip {
+            color: #00ff00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .theme-toggle-label {
+            height: 40px;
+            width: 80px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: inset 0 0 5px 4px rgba(255, 255, 255, 1),
+                inset 0 0 20px 1px rgba(0, 0, 0, 0.488), 
+                10px 20px 30px rgba(0, 0, 0, 0.096),
+                inset 0 0 0 3px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.4s;
+        }
+
+        .theme-toggle-label:hover {
+            transform: perspective(100px) rotateX(5deg) rotateY(-5deg);
+        }
+
+        .theme-toggle-input {
+            display: none;
+        }
+
+        .theme-toggle-input:checked ~ .theme-toggle-label {
+            background-color: #1a1a1a;
+            box-shadow: inset 0 0 5px 4px rgba(0, 0, 0, 1),
+                inset 0 0 20px 1px rgba(0, 255, 0, 0.3), 
+                10px 20px 30px rgba(0, 255, 0, 0.15),
+                inset 0 0 0 3px rgba(0, 255, 0, 0.5);
+        }
+
+        .theme-toggle-input:checked ~ .theme-toggle-label:hover {
+            transform: perspective(100px) rotateX(-5deg) rotateY(5deg);
+        }
+
+        .theme-toggle-input:checked ~ .theme-toggle-label::before {
+            left: 47px;
+            background-color: #000000;
+            background-image: linear-gradient(315deg, #000000 0%, #00ff00 70%);
+            box-shadow: 0 2px 1px rgba(0, 255, 0, 0.3), 
+                0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .theme-toggle-label::before {
+            position: absolute;
+            content: "";
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background-color: #000000;
+            background-image: linear-gradient(130deg, #757272 10%, #ffffff 11%, #726f6f 62%);
+            left: 6px;
+            box-shadow: 0 2px 1px rgba(0, 0, 0, 0.3), 
+                10px 10px 10px rgba(0, 0, 0, 0.3);
+            transition: 0.4s;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .theme-toggle-container {
+                top: 15px;
+                right: 20px;
+            }
+            
+            .theme-toggle-label {
+                height: 35px;
+                width: 70px;
+            }
+            
+            .theme-toggle-label::before {
+                height: 24px;
+                width: 24px;
+                left: 5px;
+            }
+            
+            .theme-toggle-input:checked ~ .theme-toggle-label::before {
+                left: 41px;
+            }
+        }
+
+        .icon-nav {
+            display: none;
+            float: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #999;
+        }
+
+        nav {
+            float: right;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav>ul>li {
+            display: inline-block;
+            margin-left: 30px;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .social {
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .social li {
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .social a {
+            width: 30px;
+            height: 30px;
+            display: block;
+            text-indent: -9999px;
+            background-size: contain;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .social a:hover {
+            opacity: 1;
+        }
+
+        .social .linkedin a {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>') no-repeat;
+        }
+
+        .social .instagram a {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>') no-repeat;
+        }
+
+        .social .github a {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>') no-repeat;
+        }
+
+        /* Content */
+        .content {
+            padding: 60px 0 0;
+        }
+
+        .nopad-t {
+            padding-top: 0 !important;
+        }
+
+        .nopad-b {
+            padding-bottom: 0 !important;
+        }
+
+        /* Face Section */
+        #section {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, -20px); }
+            50% { transform: translate(-20px, 20px); }
+            75% { transform: translate(20px, 20px); }
+        }
+
+        .face {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            height: 600px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .face a.split-link {
+            text-decoration: none;
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            height: 100%;
+            transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            outline: none;
+        }
+
+        .designer,
+        .coder {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .description {
+            color: #000000;
+            text-align: center;
+            opacity: 0.8;
+            transition: all 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .face a.split-link:hover .description {
+            opacity: 1;
+            transform: none;
+        }
+
+        #link-designer:hover {
+            flex: 3;
+        }
+
+        #link-coder:hover {
+            flex: 3;
+        }
+
+        #designer-img,
+        #coder-img,
+        #designer-bg,
+        #coder-bg {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 50px);
+            transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        #designer-img {
+            z-index: 1;
+        }
+
+        #designer-bg {
+            z-index: 2;
+            background: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #coder-img {
+            z-index: 3;
+            clip-path: inset(0 0 0 50%);
+        }
+
+        #coder-bg {
+            z-index: 4;
+            background: none;
+            opacity: 0;
+            pointer-events: none;
+            clip-path: inset(0 0 0 50%);
+        }
+
+        #link-designer:hover~#coder-img,
+        #link-designer:hover~#coder-bg {
+            clip-path: inset(0 0 0 75%);
+        }
+
+        #link-coder:hover~#coder-img,
+        #link-coder:hover~#coder-bg {
+            clip-path: inset(0 0 0 25%);
+        }
+
+        .description h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            word-wrap: break-word;
+            max-width: 100%;
+            position: relative;
+            animation: glitch 8s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                text-shadow: none;
+            }
+            92% {
+                text-shadow: 
+                    -2px 0 var(--primary-color),
+                    2px 0 var(--accent-color);
+                transform: translate(-2px, 0);
+            }
+            94% {
+                text-shadow: 
+                    2px 0 var(--primary-color),
+                    -2px 0 var(--accent-color);
+                transform: translate(2px, 0);
+            }
+            96% {
+                text-shadow: none;
+                transform: translate(0, 0);
+            }
+        }
+
+        .description p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .chevron-left,
+        .chevron-right {
+            font-size: 36px;
+            opacity: 0.7;
+            display: inline-block;
+            font-weight: 300;
+        }
+
+        /* Sections */
+        .dark {
+            background: #2a2a2a;
+            padding: 80px 0;
+        }
+
+        .light {
+            background: #fff;
+            padding: 80px 0;
+        }
+
+        .gray {
+            background: #f5f5f5;
+            padding: 80px 0;
+        }
+
+        .header-center {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-center h3 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .header-center p {
+            font-size: 16px;
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dark .header-center h3 {
+            color: #fff;
+        }
+
+        .light .header-center h3,
+        .gray .header-center h3 {
+            color: #333;
+        }
+
+        /* About Section - Retro Computer Terminal Style */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+            padding: 0;
+            background: #0a0a0a;
+            border: 4px solid #333;
+            border-radius: 8px;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 0, 0.1),
+                inset 0 0 100px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 12px 20px;
+            border-bottom: 2px solid #444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .terminal-button.close { background: #ff5f56; }
+        .terminal-button.minimize { background: #ffbd2e; }
+        .terminal-button.maximize { background: #27c93f; }
+
+        .terminal-title {
+            margin-left: 10px;
+            color: #888;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .terminal-body {
+            padding: 30px;
+            background: #000;
+            min-height: 400px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .terminal-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 255, 0, 0.03) 0px,
+                    transparent 1px,
+                    transparent 2px,
+                    rgba(0, 255, 0, 0.03) 3px
+                );
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100%); }
+        }
+
+        .terminal-line {
+            color: #00ff00;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+            opacity: 0;
+            animation: typeIn 0.05s forwards;
+        }
+
+        .terminal-prompt {
+            color: #00ff00;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .terminal-input {
+            color: #00ff00;
+        }
+
+        .terminal-output {
+            color: #00cc00;
+            margin-left: 20px;
+        }
+
+        .terminal-highlight {
+            color: #00ffff;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #00ff00;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes typeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .terminal-divider {
+            color: #00ff00;
+            opacity: 0.3;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.1s; }
+        .terminal-line:nth-child(2) { animation-delay: 0.3s; }
+        .terminal-line:nth-child(3) { animation-delay: 0.5s; }
+        .terminal-line:nth-child(4) { animation-delay: 0.7s; }
+        .terminal-line:nth-child(5) { animation-delay: 1s; }
+        .terminal-line:nth-child(6) { animation-delay: 1.2s; }
+        .terminal-line:nth-child(7) { animation-delay: 1.4s; }
+        .terminal-line:nth-child(8) { animation-delay: 1.6s; }
+        .terminal-line:nth-child(9) { animation-delay: 1.8s; }
+        .terminal-line:nth-child(10) { animation-delay: 2s; }
+        .terminal-line:nth-child(11) { animation-delay: 2.2s; }
+        .terminal-line:nth-child(12) { animation-delay: 2.4s; }
+
+        .vintage-ornament {
+            display: none;
+        }
+
+        .vintage-badge {
+            display: none;
+        }
+
+        /* Tech Icons Section */
+        .tech-icons-section {
+            margin-top: 60px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tech-icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .tech-icon-card {
+            background: var(--card-bg);
+            padding: 25px 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px var(--card-shadow);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-icon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .tech-icon-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 
+                0 12px 30px rgba(102, 126, 234, 0.2),
+                0 0 0 1px rgba(102, 126, 234, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .tech-icon-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .tech-icon-card img,
+        .tech-icon-card svg {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            transition: all 0.4s ease;
+            filter: grayscale(0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-icon-card:hover img,
+        .tech-icon-card:hover svg {
+            transform: scale(1.2) rotateY(360deg);
+            filter: grayscale(0) drop-shadow(0 4px 12px rgba(102, 126, 234, 0.3));
+        }
+
+        .tech-icon-card span {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-theme="hacker"] .tech-icon-card span {
+            color: #00ff00 !important;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .skill-card h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-card li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+
+
+        /* Projects Section - Split Screen Layout */
+        .dark .row {
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .projects-split-container {
+            display: flex;
+            gap: 100px;
+            margin-top: 60px;
+            min-height: 800px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        .project-display {
+            flex: 2.5;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .project-display-image {
+            width: 100%;
+            height: 850px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a1a1a;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-display-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #1a1a1a;
+            transition: opacity 0.3s ease, transform 0.6s ease;
+        }
+
+        .projects-list-container {
+            flex: 1;
+            padding-left: 20px;
+            padding-right: 60px;
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .project-list-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 30px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-list-item:hover {
+            padding-left: 10px;
+        }
+
+        .project-list-item.active .project-list-content {
+            opacity: 1;
+        }
+
+        .project-list-item.active .project-number {
+            color: #fff;
+        }
+
+        .project-list-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-list-item:hover .project-list-content {
+            opacity: 1;
+        }
+
+        .project-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #666;
+            min-width: 40px;
+            transition: color 0.3s ease;
+        }
+
+        .project-list-item:hover .project-number,
+        .project-list-item.active .project-number {
+            color: #fff;
+        }
+
+        .project-list-info {
+            flex-grow: 1;
+        }
+
+        .project-list-info h4 {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .project-category {
+            color: #999;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .project-list-details {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+            padding-left: 60px;
+        }
+
+        .project-list-item.active .project-list-details {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 20px;
+        }
+
+        .project-list-details p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .project-list-details .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-list-details .tech-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Sites Section */
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .site-card {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 500px;
+            min-height: 400px;
+            background: rgba(217, 217, 217, 0.58);
+            border: 1px solid white;
+            box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(6px);
+            border-radius: 17px;
+            cursor: pointer;
+            transition: all 0.5s;
+            user-select: none;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        [data-theme="hacker"] .site-card {
+            background: rgba(0, 17, 0, 0.58);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            box-shadow: 12px 17px 51px rgba(0, 255, 0, 0.22);
+        }
+
+        .site-card:hover {
+            border: 1px solid black;
+            transform: scale(1.05);
+        }
+
+        [data-theme="hacker"] .site-card:hover {
+            border: 1px solid #00ff00;
+            box-shadow: 12px 17px 51px rgba(0, 255, 0, 0.4);
+        }
+
+        .site-card:active {
+            transform: scale(0.95) rotateZ(1.7deg);
+        }
+
+        .site-preview {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        [data-theme="hacker"] .site-preview {
+            background: linear-gradient(135deg, #00ff00 0%, #00aa00 100%);
+        }
+
+        .site-card:nth-child(2) .site-preview {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        [data-theme="hacker"] .site-card:nth-child(2) .site-preview {
+            background: linear-gradient(135deg, #00ffaa 0%, #00ff00 100%);
+        }
+
+        .site-preview-icon {
+            width: 80px;
+            height: 80px;
+            opacity: 0.3;
+            filter: brightness(0) invert(1);
+        }
+
+        .site-preview::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .site-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="hacker"] .site-badge {
+            background: rgba(0, 0, 0, 0.9);
+            border-color: rgba(0, 255, 0, 0.5);
+            color: #00ff00;
+        }
+
+        .site-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-content h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        [data-theme="hacker"] .site-content h4 {
+            color: #00ff00;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        .site-content .company {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        [data-theme="hacker"] .site-content .company {
+            color: #00cc00;
+        }
+
+        .site-content p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        [data-theme="hacker"] .site-content p {
+            color: rgba(0, 255, 0, 0.8);
+        }
+
+        .site-technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .site-tech-tag {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #555;
+            font-weight: 500;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="hacker"] .site-tech-tag {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+            border-color: rgba(0, 255, 0, 0.3);
+        }
+
+        .site-features {
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .site-features h5 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        [data-theme="hacker"] .site-features h5 {
+            color: #00ff00;
+        }
+
+        .site-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .site-features li {
+            font-size: 12px;
+            color: #666;
+            padding: 4px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        [data-theme="hacker"] .site-features li {
+            color: rgba(0, 255, 0, 0.7);
+        }
+
+        .site-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        [data-theme="hacker"] .site-features li:before {
+            content: '▸';
+            color: #00ff00;
+        }
+
+        .site-button {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            margin-top: auto;
+        }
+
+        [data-theme="hacker"] .site-button {
+            background: linear-gradient(135deg, #00ff00 0%, #00aa00 100%);
+            box-shadow: 0 4px 15px rgba(0, 255, 0, 0.3);
+            color: #000;
+        }
+
+        .site-card:nth-child(2) .site-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        [data-theme="hacker"] .site-card:nth-child(2) .site-button {
+            background: linear-gradient(135deg, #00ffaa 0%, #00ff00 100%);
+            box-shadow: 0 4px 15px rgba(0, 255, 170, 0.3);
+        }
+
+        .site-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        [data-theme="hacker"] .site-button:hover {
+            box-shadow: 0 6px 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .site-card:nth-child(2) .site-button:hover {
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        [data-theme="hacker"] .site-card:nth-child(2) .site-button:hover {
+            box-shadow: 0 6px 20px rgba(0, 255, 170, 0.5);
+        }
+
+                /* Browser-style card (adaptado de Uiverse) */
+                .browser {
+                    width: 100%;
+                    height: 100%;
+                    background: lightgrey;
+                    border-radius: 12px;
+                    display: flex;
+                    flex-direction: column;
+                    overflow: hidden;
+                    position: relative;
+                    box-shadow: 5px 5px 10px rgba(31, 31, 31, 0.18);
+                }
+
+                .tabs-head {
+                    background-color: #353535;
+                    height: 40px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: end;
+                    padding-left: 12px;
+                }
+
+                .tabs-head .tab-open {
+                    width: 110px;
+                    height: 34px;
+                    border-radius: 7px 7px 0 0;
+                    background-color: #515151;
+                    display: flex;
+                    gap: 6px;
+                    align-items: start;
+                    justify-content: space-between;
+                    padding: 4px 8px;
+                    position: relative;
+                }
+
+                .tabs-head .tab-open .close-tab {
+                    color: #fff;
+                    font-size: 10px;
+                    padding: 1px 6px;
+                    border-radius: 50%;
+                    cursor: default;
+                }
+
+                .tabs-head .tab-open .rounded-l,
+                .tabs-head .tab-open .rounded-r {
+                    position: absolute;
+                    background-color: #515151;
+                    width: 20px;
+                    height: 24px;
+                    top: 0;
+                    overflow: hidden;
+                }
+
+                .tabs-head .tab-open .rounded-l { right: 0; transform: translate(100%); }
+                .tabs-head .tab-open .rounded-r { left: 0; transform: translate(-100%); }
+
+                .tabs-head .tab-open span { color: #fff; font-size: 10px; }
+
+                .tabs-head .window-opt { display: flex; align-items: center; padding-right: 8px; }
+
+                .tabs-head .window-opt button {
+                    height: 28px;
+                    width: 28px;
+                    border: none;
+                    background-color: transparent;
+                    color: #fff;
+                    margin-bottom: 8px;
+                    border-radius: 4px;
+                }
+
+                .tabs-head .window-opt .window-close:hover { background-color: rgb(255,52,52); }
+
+                .head-browser {
+                    position: relative;
+                    width: 100%;
+                    height: 48px;
+                    background-color: #515151;
+                    padding: 6px 8px;
+                    display: flex;
+                    gap: 6px;
+                    align-items: center;
+                }
+
+                .head-browser input {
+                    background-color: #3b3b3b;
+                    border: 2px solid transparent;
+                    height: 32px;
+                    border-radius: 18px;
+                    outline: none;
+                    color: #fff;
+                    padding: 0 12px;
+                    flex: 1;
+                }
+
+                .head-browser input::placeholder { color: #ddd; }
+
+                .head-browser button {
+                    width: 30px;
+                    height: 30px;
+                    border: none;
+                    background-color: transparent;
+                    color: #fff;
+                    border-radius: 50%;
+                }
+
+                .head-browser .star { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: 0.8; }
+
+
+        /* Contact Section */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #7e97b8;
+            background-color: #e0e8ef;
+            border-style: solid;
+            border-width: 2px 2px 2px 2px;
+            border-color: rgba(255, 255, 255, 0.333);
+            border-radius: 40px 40px 40px 40px;
+            padding: 16px 24px 16px 28px;
+            transform: translate(0px, 0px) rotate(0deg);
+            transition: 0.2s;
+            box-shadow: -4px -2px 16px 0px #ffffff, 4px 2px 16px 0px rgb(95 157 231 / 48%);
+            text-decoration: none;
+            position: relative;
+            overflow: visible;
+        }
+
+        .contact-link:hover {
+            color: #516d91;
+            background-color: #E5EDF5;
+            box-shadow: -2px -1px 8px 0px #ffffff, 2px 1px 8px 0px rgb(95 157 231 / 48%);
+        }
+
+        .contact-link:active {
+            box-shadow: none;
+        }
+
+        .contact-link svg {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .contact-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hacker mode adaptação */
+        [data-theme="hacker"] .contact-link {
+            color: #00ff00;
+            background-color: #001100;
+            border-color: #00ff00;
+            box-shadow: -4px -2px 16px 0px rgba(0, 255, 0, 0.2), 4px 2px 16px 0px rgba(0, 255, 0, 0.3);
+        }
+
+        [data-theme="hacker"] .contact-link:hover {
+            color: #00ff00;
+            background-color: #003300;
+            box-shadow: -2px -1px 8px 0px rgba(0, 255, 0, 0.3), 2px 1px 8px 0px rgba(0, 255, 0, 0.5);
+        }
+
+        [data-theme="hacker"] .contact-link svg {
+            stroke: #00ff00;
+        }
+
+        /* Footer */
+        #footer {
+            padding: 40px 0;
+            background: #1a1a1a;
+            color: #999;
+        }
+
+        .gradient-white {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+        }
+
+        .top {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .top:hover {
+            color: #fff;
+        }
+
+        .left {
+            float: left;
+        }
+
+        .left a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        #nav-footer {
+            float: right;
+        }
+
+        #nav-footer ul {
+            list-style: none;
+        }
+
+        #nav-footer li {
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        #nav-footer a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        #nav-footer a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .splash-name {
+                font-size: 48px;
+                letter-spacing: 1px;
+            }
+
+            .splash-subtitle {
+                font-size: 14px;
+                padding: 0 20px;
+            }
+
+            .icon-nav {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                float: none;
+                clear: both;
+                padding-top: 20px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav>ul>li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .face {
+                height: 500px;
+                flex-direction: column;
+            }
+
+            #designer-img,
+            #coder-img {
+                top: 100px;
+                height: calc(100% - 100px);
+            }
+
+            .description {
+                height: 200px;
+                padding: 0 15px;
+            }
+
+            .description h1 {
+                font-size: 20px;
+                letter-spacing: -1px;
+                line-height: 1.2;
+            }
+
+            .description p {
+                display: none;
+            }
+
+            #coder-img,
+            #coder-bg {
+                clip-path: inset(50% 0 0 0);
+            }
+
+            #link-designer:hover~#coder-img,
+            #link-designer:hover~#coder-bg {
+                clip-path: inset(75% 0 0 0);
+            }
+
+            #link-coder:hover~#coder-img,
+            #link-coder:hover~#coder-bg {
+                clip-path: inset(25% 0 0 0);
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dark .row {
+                max-width: 1140px;
+                padding: 0 20px;
+            }
+
+            .projects-split-container {
+                flex-direction: column;
+                gap: 30px;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .project-display {
+                position: relative;
+                top: 0;
+                flex: 1;
+            }
+
+            .project-display-image {
+                height: 400px;
+            }
+
+            .projects-list-container {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .project-list-details {
+                padding-left: 0;
+            }
+
+            .tech-icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 15px;
+            }
+
+            .tech-icon-card {
+                padding: 20px 10px;
+            }
+
+            .tech-icon-card img,
+            .tech-icon-card svg {
+                width: 50px;
+                height: 50px;
+            }
+
+            .tech-icon-card span {
+                font-size: 11px;
+            }
+
+            .sites-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .site-preview {
+                height: 200px;
+            }
+
+            .site-content {
+                padding: 25px 20px;
+            }
+
+            .site-content h4 {
+                font-size: 20px;
+            }
+
+            .about-content {
+                max-width: 100%;
+                border-radius: 4px;
+            }
+
+            .terminal-body {
+                padding: 20px 15px;
+                min-height: 350px;
+            }
+
+            .terminal-line {
+                font-size: 13px;
+                line-height: 1.6;
+                word-wrap: break-word;
+            }
+
+            .terminal-title {
+                font-size: 10px;
+            }
+
+            .terminal-button {
+                width: 10px;
+                height: 10px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            #nav-footer {
+                float: none;
+                text-align: center;
+                padding-top: 20px;
+            }
+
+            .left {
+                float: none;
+                text-align: center;
+            }
+
+            #header {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+
+<body class="clearfix">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-name">Wesley Costa</h1>
+            <div class="splash-subtitle">Desenvolvedor Full-Stack & Especialista em IA</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="row">
+            <div class="col-12">
+                <a id="logo" class="logo" href="#top">Wesley Costa</a>
+                <div class="icon-nav">☰ menu</div>
+
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#sites">Sites</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#contato">Contato</a></li>
+
+                        <li>
+                            <ul class="social">
+                                <li class="github"><a href="https://github.com/wesleyrobot" title="GitHub" target="_blank">github</a></li>
+                                <li class="linkedin"><a href="https://www.linkedin.com/in/wesley-costa" title="LinkedIn" target="_blank">linkedin</a></li>
+                                <li class="instagram"><a href="https://www.instagram.com/seu-perfil" title="Instagram" target="_blank">instagram</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div id="content" class="content clearfix home" style="opacity: 1;">
+
+        <!-- Face Section -->
+        <section id="section" class="light nopad-t nopad-b">
+            <div class="row">
+                <div class="col-12">
+
+                    <div id="face" class="face">
+
+                        <a href="#projetos" id="link-designer" class="split-link">
+                            <div id="designer" class="designer">
+                                <div id="designer-desc" class="description" style="opacity: 1;">
+                                    <h1>Cybersecurity</h1>
+                                    <p>Qualidade de software e prevenção de riscos operacionais</p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#sobre" id="link-coder" class="split-link">
+                            <div id="coder" class="coder" style="opacity: 1;">
+                                <div id="coder-desc" class="description" style="opacity: 1;">
+                                    <h1><span class="chevron-left">&lt;</span>Desenvolvedor<span class="chevron-right">&gt;</span></h1>
+                                    <p>Full-Stack especializado em automação e sistemas escaláveis</p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <div id="designer-img" class="designer-img">
+                            <img src="wesley_normal.jpeg" alt="Wesley Costa - Analista QA" style="
+                                width: 100%; 
+                                height: 100%; 
+                                object-fit: cover; 
+                                object-position: center top; 
+                                display: block;
+                            ">
+                        </div>
+
+                        <div id="coder-img" class="coder-img">
+                            <img src="wesley_robo.png" alt="Wesley Costa - Desenvolvedor" style="
+                                width: 100%; 
+                                height: 100%; 
+                                object-fit: cover; 
+                                object-position: center top; 
+                                display: block; 
+                            ">
+                        </div>
+                        <div id="designer-bg" class="designer-bg"></div>
+                        <div id="coder-bg" class="coder-bg"></div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="sobre" class="gray">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-center">
+                        <h3>Sobre Mim</h3>
+                        <p>Desenvolvedor e Analista de QA com foco em qualidade e inovação</p>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="terminal-header">
+                            <span class="terminal-button close"></span>
+                            <span class="terminal-button minimize"></span>
+                            <span class="terminal-button maximize"></span>
+                            <span class="terminal-title">wesley@portfolio:~$</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-input">cat about.txt</span>
+                            </div>
+                            
+                            <div class="terminal-line terminal-divider">
+                                ════════════════════════════════════════════════════════════
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Inicializando perfil profissional...
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Nome: <span class="terminal-highlight">Wesley Costa</span>
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Função: <span class="terminal-highlight">Desenvolvedor Full Stack</span>
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Especialização: <span class="terminal-highlight">Cybersecurity</span> | Desenvolvimento Full-Stack | DevSecOps
+                            </div>
+                            
+                            <div class="terminal-line terminal-divider">
+                                ────────────────────────────────────────────────────────────
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                Transformando ideias em realidade digital. Desenvolvedor
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                apaixonado por criar experiências únicas e inovadoras que
+                            </div>
+
+                            <div class="terminal-line terminal-output">
+                                conectam pessoas e tecnologia.
+                            </div>
+                            
+                            <div class="terminal-line terminal-divider">
+                                ────────────────────────────────────────────────────────────
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Habilidades: <span class="terminal-highlight">Pentesting</span> | Análise de Vulnerabilidades | Code Review
+                            </div>
+                            
+                            <div class="terminal-line terminal-output">
+                                > Foco: Desenvolvimento seguro, testes de invasão e proteção de dados
+                            </div>
+                            
+                            <div class="terminal-line terminal-divider">
+                                ════════════════════════════════════════════════════════════
+                            </div>
+                            
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Icons Grid -->
+                    <div class="tech-icons-section">
+                        <h4 style="text-align: center; margin-bottom: 40px; color: #333; font-size: 24px;">Tecnologias & Ferramentas</h4>
+                        <div class="tech-icons-grid">
+                            
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                                <span>React</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript">
+                                <span>TypeScript</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                <span>JavaScript</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                                <span>Node.js</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                                <span>Python</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS">
+                                <span>Tailwind CSS</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                <span>HTML5</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                                <span>CSS3</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
+                                <span>PostgreSQL</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                                <span>MySQL</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <svg viewBox="0 0 109 113" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 60px; height: 60px;">
+                                    <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#paint0_linear)"/>
+                                    <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#paint1_linear)" fill-opacity="0.2"/>
+                                    <path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z" fill="#3ECF8E"/>
+                                    <defs>
+                                        <linearGradient id="paint0_linear" x1="53.9738" y1="54.974" x2="94.1635" y2="71.8295" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#249361"/>
+                                            <stop offset="1" stop-color="#3ECF8E"/>
+                                        </linearGradient>
+                                        <linearGradient id="paint1_linear" x1="36.1558" y1="30.578" x2="54.4844" y2="65.0806" gradientUnits="userSpaceOnUse">
+                                            <stop/>
+                                            <stop offset="1" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <span>Supabase</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                                <span>Git/GitHub</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                                <span>Docker</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 60px; height: 60px; color: #10B981;">
+                                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 3.5c1.381 0 2.5 1.119 2.5 2.5s-1.119 2.5-2.5 2.5-2.5-1.119-2.5-2.5 1.119-2.5 2.5-2.5zm-5.5 5c1.381 0 2.5 1.119 2.5 2.5s-1.119 2.5-2.5 2.5-2.5-1.119-2.5-2.5 1.119-2.5 2.5-2.5zm11 0c1.381 0 2.5 1.119 2.5 2.5s-1.119 2.5-2.5 2.5-2.5-1.119-2.5-2.5 1.119-2.5 2.5-2.5zm-9.5 6c1.519 0 2.75 1.231 2.75 2.75v2.25h-5.5v-2.25c0-1.519 1.231-2.75 2.75-2.75zm8 0c1.519 0 2.75 1.231 2.75 2.75v2.25h-5.5v-2.25c0-1.519 1.231-2.75 2.75-2.75z"/>
+                                </svg>
+                                <span>Prompt Engineering</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI">
+                                <span>FastAPI</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js">
+                                <span>Next.js</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg" alt="Ubuntu">
+                                <span>Ubuntu</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 60px; height: 60px; color: #F38020;">
+                                    <path d="M13.3 12.5l3.7-1.3 1.5 4.1-3.7 1.3-1.5-4.1zm-2.6 0L7 11.2l1.5-4.1 3.7 1.3-1.5 4.1zm8.1-4.3l-3.8 1.3-1.5-4.1 3.8-1.3 1.5 4.1zM12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm0 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/>
+                                </svg>
+                                <span>Cloudflare</span>
+                            </div>
+
+                            <div class="tech-icon-card">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 60px; height: 60px; color: #2D3748;">
+                                    <path d="M21.8 11.2c0-.2 0-.3-.1-.4-.1-.1-.2-.1-.4-.1h-8.2V2.5c0-.2 0-.3-.1-.4-.1-.1-.2-.1-.4-.1-.2 0-.3 0-.4.1-.1.1-.1.2-.1.4v8.2H3.9c-.2 0-.3 0-.4.1-.1.1-.1.2-.1.4 0 .2 0 .3.1.4.1.1.2.1.4.1h8.2v8.2c0 .2 0 .3.1.4.1.1.2.1.4.1.2 0 .3 0 .4-.1.1-.1.1-.2.1-.4v-8.2h8.2c.2 0 .3 0 .4-.1.1-.1.1-.2.1-.4z"/>
+                                </svg>
+                                <span>Prisma ORM</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Projects Section -->
+        <section id="projetos" class="dark">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-center">
+                        <h3>Projetos em Destaque</h3>
+                        <p>Soluções completas desenvolvidas do zero</p>
+                    </div>
+
+                    <div class="projects-split-container">
+                        <!-- Left Side - Image Display -->
+                        <div class="project-display">
+                            <div class="project-display-image" id="project-display-image">
+                                <img src="project1.jpg" alt="Projeto" id="active-project-image" onerror="this.src='https://via.placeholder.com/800x600/333/fff?text=Projeto+1'">
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Projects List -->
+                        <div class="projects-list-container">
+                            <div class="projects-list">
+                                
+                                <div class="project-list-item active" data-image="project1.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">01</div>
+                                        <div class="project-list-info">
+                                            <h4>Talents-MultiOne</h4>
+                                            <p class="project-category">Sistema de Recrutamento</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>Sistema completo de recrutamento com arquitetura multi-tenant. CRUD de usuários, candidatos, empresas e vagas, autenticação JWT, RBAC, dashboard administrativo e API REST documentada.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">NestJS</span>
+                                            <span class="tech-tag">Next.js 14</span>
+                                            <span class="tech-tag">PostgreSQL</span>
+                                            <span class="tech-tag">Prisma ORM</span>
+                                            <span class="tech-tag">TypeScript</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-list-item" data-image="project2.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">02</div>
+                                        <div class="project-list-info">
+                                            <h4>Sistema de Validação de E-mails</h4>
+                                            <p class="project-category">Automação</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>258k+ contatos processados com validação DNS/MX em tempo real. Performance de ~4.000 e-mails/min com 97,1% de taxa de validação. API REST assíncrona com dashboard.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">Python</span>
+                                            <span class="tech-tag">FastAPI</span>
+                                            <span class="tech-tag">Async</span>
+                                            <span class="tech-tag">DNS Validation</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-list-item" data-image="project3.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">03</div>
+                                        <div class="project-list-info">
+                                            <h4>Sistema de Gestão de Contatos (CRM)</h4>
+                                            <p class="project-category">CRM</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>46k+ registros com autenticação, controle de acesso e dashboards de KPIs. Filtros avançados, paginação otimizada e importação/exportação de dados.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">Node.js</span>
+                                            <span class="tech-tag">MySQL</span>
+                                            <span class="tech-tag">Express</span>
+                                            <span class="tech-tag">Dashboard</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-list-item" data-image="project4.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">04</div>
+                                        <div class="project-list-info">
+                                            <h4>Sistemas de IA Conversacional</h4>
+                                            <p class="project-category">Inteligência Artificial</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>Desenvolvimento de chatbots inteligentes para atendimento ao cliente em setores jurídico, médico e serviços. Prompts otimizados com metodologia de 8 tópicos.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">AI/ML</span>
+                                            <span class="tech-tag">NLP</span>
+                                            <span class="tech-tag">Prompt Engineering</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-list-item" data-image="project5.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">05</div>
+                                        <div class="project-list-info">
+                                            <h4>Formatador Avançado de Planilhas</h4>
+                                            <p class="project-category">Automação</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>Ferramenta em Python para processamento e formatação automatizada de grandes volumes de dados em planilhas. Otimização de processos operacionais.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">Python</span>
+                                            <span class="tech-tag">Pandas</span>
+                                            <span class="tech-tag">Automation</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="project-list-item" data-image="project6.jpg">
+                                    <div class="project-list-content">
+                                        <div class="project-number">06</div>
+                                        <div class="project-list-info">
+                                            <h4>Migração de Database Produção</h4>
+                                            <p class="project-category">DevOps</p>
+                                        </div>
+                                    </div>
+                                    <div class="project-list-details">
+                                        <p>Migração completa de 1.6M de registros para ambiente Docker isolado. Implementação de PostgreSQL com otimização de queries e backup automatizado.</p>
+                                        <div class="tech-tags">
+                                            <span class="tech-tag">Docker</span>
+                                            <span class="tech-tag">PostgreSQL</span>
+                                            <span class="tech-tag">DevOps</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Sites Section -->
+        <section id="sites" class="light">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-center">
+                        <h3>Sites Desenvolvidos</h3>
+                        <p>Landing pages profissionais e funcionais</p>
+                    </div>
+
+                    <div class="sites-grid">
+                        
+                                                <!-- Site 1: Creative -->
+                                                <div class="site-card">
+                                                        <div class="site-preview">
+                                                                <div class="browser" role="img" aria-label="preview do site">
+                                                                    <div class="tabs-head">
+                                                                        <div class="tabs">
+                                                                            <div class="tab-open">
+                                                                                <div class="rounded-l"><div class="mask-round"></div></div>
+                                                                                <span>Preview</span>
+                                                                                <div class="close-tab">✕</div>
+                                                                                <div class="rounded-r"><div class="mask-round"></div></div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="window-opt">
+                                                                            <button>-</button>
+                                                                            <button>□</button>
+                                                                            <button class="window-close">✕</button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="head-browser">
+                                                                        <button>←</button>
+                                                                        <button disabled>→</button>
+                                                                        <input type="text" placeholder="Search Google or type URL" value="creative.com" />
+                                                                        <button>⋮</button>
+                                                                        <button class="star">✰</button>
+                                                                    </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="site-content">
+                                <h4>Creative Envelopamento</h4>
+                                <p class="company">Empresa de Envelopamento Automotivo</p>
+                                <p>Landing page profissional com design moderno, animações avançadas e estrutura semântica otimizada para SEO.</p>
+                                
+                                <div class="site-technologies">
+                                    <span class="site-tech-tag">HTML5</span>
+                                    <span class="site-tech-tag">CSS3</span>
+                                    <span class="site-tech-tag">JavaScript</span>
+                                    <span class="site-tech-tag">Animações</span>
+                                </div>
+
+                                <div class="site-features">
+                                    <h5>Recursos</h5>
+                                    <ul>
+                                        <li>Design responsivo e moderno</li>
+                                        <li>Animações CSS3 avançadas</li>
+                                        <li>Gradientes e transições suaves</li>
+                                        <li>Estrutura semântica (SEO)</li>
+                                    </ul>
+                                </div>
+
+                                <a href="https://creative.com" target="_blank" class="site-button">
+                                    Acessar Site →
+                                </a>
+                            </div>
+                        </div>
+
+                                                <!-- Site 2: Grupo Multi -->
+                                                <div class="site-card">
+                                                        <div class="site-preview">
+                                                                <div class="browser" role="img" aria-label="preview do site">
+                                                                    <div class="tabs-head">
+                                                                        <div class="tabs">
+                                                                            <div class="tab-open">
+                                                                                <div class="rounded-l"><div class="mask-round"></div></div>
+                                                                                <span>Preview</span>
+                                                                                <div class="close-tab">✕</div>
+                                                                                <div class="rounded-r"><div class="mask-round"></div></div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="window-opt">
+                                                                            <button>-</button>
+                                                                            <button>□</button>
+                                                                            <button class="window-close">✕</button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="head-browser">
+                                                                        <button>←</button>
+                                                                        <button disabled>→</button>
+                                                                        <input type="text" placeholder="Search Google or type URL" value="calculador.com" />
+                                                                        <button>⋮</button>
+                                                                        <button class="star">✰</button>
+                                                                    </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="site-content">
+                                <h4>WhatsApp Business API</h4>
+                                <p class="company">Grupo Multi - Calculadora de Custos</p>
+                                <p>Landing page interativa com calculadora de custos para WhatsApp Business API. Conversão automática USD/BRL e cálculo por tipo de mensagem.</p>
+                                
+                                <div class="site-technologies">
+                                    <span class="site-tech-tag">HTML5</span>
+                                    <span class="site-tech-tag">CSS3 Inline</span>
+                                    <span class="site-tech-tag">JavaScript</span>
+                                    <span class="site-tech-tag">Google Fonts</span>
+                                </div>
+
+                                <div class="site-features">
+                                    <h5>Funcionalidades</h5>
+                                    <ul>
+                                        <li>Calculadora interativa de custos</li>
+                                        <li>Conversão USD ↔ BRL (taxa: 5.20)</li>
+                                        <li>4 tipos de mensagens (Marketing, Utilidade, etc)</li>
+                                        <li>Interface limpa e intuitiva</li>
+                                    </ul>
+                                </div>
+
+                                <a href="https://calculador.com" target="_blank" class="site-button">
+                                    Acessar Site →
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="gray">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-center">
+                        <h3>Stack Tecnológico</h3>
+                        <p>Tecnologias e ferramentas que domino</p>
+                    </div>
+
+                    <div class="skills-grid">
+                        
+                        <!-- Backend Card -->
+                        <div class="container noselect">
+                            <div class="canvas">
+                                <div class="tracker tr-1"></div>
+                                <div class="tracker tr-2"></div>
+                                <div class="tracker tr-3"></div>
+                                <div class="tracker tr-4"></div>
+                                <div class="tracker tr-5"></div>
+                                <div class="tracker tr-6"></div>
+                                <div class="tracker tr-7"></div>
+                                <div class="tracker tr-8"></div>
+                                <div class="tracker tr-9"></div>
+                                <div class="tracker tr-10"></div>
+                                <div class="tracker tr-11"></div>
+                                <div class="tracker tr-12"></div>
+                                <div class="tracker tr-13"></div>
+                                <div class="tracker tr-14"></div>
+                                <div class="tracker tr-15"></div>
+                                <div class="tracker tr-16"></div>
+                                <div class="tracker tr-17"></div>
+                                <div class="tracker tr-18"></div>
+                                <div class="tracker tr-19"></div>
+                                <div class="tracker tr-20"></div>
+                                <div class="tracker tr-21"></div>
+                                <div class="tracker tr-22"></div>
+                                <div class="tracker tr-23"></div>
+                                <div class="tracker tr-24"></div>
+                                <div class="tracker tr-25"></div>
+                                <div id="card">
+                                    <div class="card-content">
+                                        <div class="card-glare"></div>
+                                        <div class="cyber-lines">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p id="prompt">HOVER ME</p>
+                                        <div class="title">BACKEND</div>
+                                        <ul class="card-list">
+                                            <li>Python (FastAPI)</li>
+                                            <li>Node.js (NestJS)</li>
+                                            <li>PostgreSQL</li>
+                                            <li>MySQL</li>
+                                            <li>Prisma ORM</li>
+                                            <li>API REST</li>
+                                        </ul>
+                                        <div class="glowing-elements">
+                                            <div class="glow-1"></div>
+                                            <div class="glow-2"></div>
+                                            <div class="glow-3"></div>
+                                        </div>
+                                        <div class="subtitle">
+                                            <span>SERVER-SIDE</span>
+                                            <span class="highlight">DEVELOPMENT</span>
+                                        </div>
+                                        <div class="card-particles">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="corner-elements">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="scan-line"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frontend Card -->
+                        <div class="container noselect">
+                            <div class="canvas">
+                                <div class="tracker tr-1"></div>
+                                <div class="tracker tr-2"></div>
+                                <div class="tracker tr-3"></div>
+                                <div class="tracker tr-4"></div>
+                                <div class="tracker tr-5"></div>
+                                <div class="tracker tr-6"></div>
+                                <div class="tracker tr-7"></div>
+                                <div class="tracker tr-8"></div>
+                                <div class="tracker tr-9"></div>
+                                <div class="tracker tr-10"></div>
+                                <div class="tracker tr-11"></div>
+                                <div class="tracker tr-12"></div>
+                                <div class="tracker tr-13"></div>
+                                <div class="tracker tr-14"></div>
+                                <div class="tracker tr-15"></div>
+                                <div class="tracker tr-16"></div>
+                                <div class="tracker tr-17"></div>
+                                <div class="tracker tr-18"></div>
+                                <div class="tracker tr-19"></div>
+                                <div class="tracker tr-20"></div>
+                                <div class="tracker tr-21"></div>
+                                <div class="tracker tr-22"></div>
+                                <div class="tracker tr-23"></div>
+                                <div class="tracker tr-24"></div>
+                                <div class="tracker tr-25"></div>
+                                <div id="card">
+                                    <div class="card-content">
+                                        <div class="card-glare"></div>
+                                        <div class="cyber-lines">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p id="prompt">HOVER ME</p>
+                                        <div class="title">FRONTEND</div>
+                                        <ul class="card-list">
+                                            <li>React</li>
+                                            <li>Next.js 14</li>
+                                            <li>TypeScript</li>
+                                            <li>Tailwind CSS</li>
+                                            <li>Streamlit</li>
+                                            <li>UI/UX Design</li>
+                                        </ul>
+                                        <div class="glowing-elements">
+                                            <div class="glow-1"></div>
+                                            <div class="glow-2"></div>
+                                            <div class="glow-3"></div>
+                                        </div>
+                                        <div class="subtitle">
+                                            <span>USER INTERFACE</span>
+                                            <span class="highlight">EXPERIENCE</span>
+                                        </div>
+                                        <div class="card-particles">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="corner-elements">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="scan-line"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DevOps Card -->
+                        <div class="container noselect">
+                            <div class="canvas">
+                                <div class="tracker tr-1"></div>
+                                <div class="tracker tr-2"></div>
+                                <div class="tracker tr-3"></div>
+                                <div class="tracker tr-4"></div>
+                                <div class="tracker tr-5"></div>
+                                <div class="tracker tr-6"></div>
+                                <div class="tracker tr-7"></div>
+                                <div class="tracker tr-8"></div>
+                                <div class="tracker tr-9"></div>
+                                <div class="tracker tr-10"></div>
+                                <div class="tracker tr-11"></div>
+                                <div class="tracker tr-12"></div>
+                                <div class="tracker tr-13"></div>
+                                <div class="tracker tr-14"></div>
+                                <div class="tracker tr-15"></div>
+                                <div class="tracker tr-16"></div>
+                                <div class="tracker tr-17"></div>
+                                <div class="tracker tr-18"></div>
+                                <div class="tracker tr-19"></div>
+                                <div class="tracker tr-20"></div>
+                                <div class="tracker tr-21"></div>
+                                <div class="tracker tr-22"></div>
+                                <div class="tracker tr-23"></div>
+                                <div class="tracker tr-24"></div>
+                                <div class="tracker tr-25"></div>
+                                <div id="card">
+                                    <div class="card-content">
+                                        <div class="card-glare"></div>
+                                        <div class="cyber-lines">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p id="prompt">HOVER ME</p>
+                                        <div class="title">DEVOPS</div>
+                                        <ul class="card-list">
+                                            <li>Docker</li>
+                                            <li>Git/GitHub</li>
+                                            <li>Nginx</li>
+                                            <li>PM2</li>
+                                            <li>Ubuntu Server</li>
+                                            <li>CI/CD</li>
+                                        </ul>
+                                        <div class="glowing-elements">
+                                            <div class="glow-1"></div>
+                                            <div class="glow-2"></div>
+                                            <div class="glow-3"></div>
+                                        </div>
+                                        <div class="subtitle">
+                                            <span>AUTOMATION</span>
+                                            <span class="highlight">DEPLOYMENT</span>
+                                        </div>
+                                        <div class="card-particles">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="corner-elements">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="scan-line"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Card -->
+                        <div class="container noselect">
+                            <div class="canvas">
+                                <div class="tracker tr-1"></div>
+                                <div class="tracker tr-2"></div>
+                                <div class="tracker tr-3"></div>
+                                <div class="tracker tr-4"></div>
+                                <div class="tracker tr-5"></div>
+                                <div class="tracker tr-6"></div>
+                                <div class="tracker tr-7"></div>
+                                <div class="tracker tr-8"></div>
+                                <div class="tracker tr-9"></div>
+                                <div class="tracker tr-10"></div>
+                                <div class="tracker tr-11"></div>
+                                <div class="tracker tr-12"></div>
+                                <div class="tracker tr-13"></div>
+                                <div class="tracker tr-14"></div>
+                                <div class="tracker tr-15"></div>
+                                <div class="tracker tr-16"></div>
+                                <div class="tracker tr-17"></div>
+                                <div class="tracker tr-18"></div>
+                                <div class="tracker tr-19"></div>
+                                <div class="tracker tr-20"></div>
+                                <div class="tracker tr-21"></div>
+                                <div class="tracker tr-22"></div>
+                                <div class="tracker tr-23"></div>
+                                <div class="tracker tr-24"></div>
+                                <div class="tracker tr-25"></div>
+                                <div id="card">
+                                    <div class="card-content">
+                                        <div class="card-glare"></div>
+                                        <div class="cyber-lines">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p id="prompt">HOVER ME</p>
+                                        <div class="title">SECURITY</div>
+                                        <ul class="card-list">
+                                            <li>Pentesting</li>
+                                            <li>OWASP Top 10</li>
+                                            <li>Postman</li>
+                                            <li>Selenium</li>
+                                            <li>Code Review</li>
+                                            <li>Hardening</li>
+                                        </ul>
+                                        <div class="glowing-elements">
+                                            <div class="glow-1"></div>
+                                            <div class="glow-2"></div>
+                                            <div class="glow-3"></div>
+                                        </div>
+                                        <div class="subtitle">
+                                            <span>CYBER</span>
+                                            <span class="highlight">PROTECTION</span>
+                                        </div>
+                                        <div class="card-particles">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="corner-elements">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="scan-line"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contato" class="light">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-center">
+                        <h3>Entre em Contato</h3>
+                        <p>Vamos trabalhar juntos?</p>
+                    </div>
+
+                    <div class="contact-info">
+                        <p style="font-size: 18px; color: #666; margin-bottom: 30px;">
+                            Estou sempre aberto a novos desafios e oportunidades. 
+                            Entre em contato para discutirmos como posso ajudar seu projeto!
+                        </p>
+
+                        <div class="contact-links">
+                            <a href="mailto:wesleymr.robot@gmail.com" class="contact-link">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/5519992093114" class="contact-link" target="_blank">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="https://github.com/wesleyrobot" class="contact-link" target="_blank">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/wesley-costa" class="contact-link" target="_blank">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer" role="contentinfo">
+        <div class="row">
+            <div class="col-12">
+                <div class="left">
+                    <a class="transition" href="#top">&copy; 2026 Wesley Aparecido Costa</a>
+                </div>
+
+                <nav id="nav-footer">
+                    <ul>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#sites">Sites</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Ghost Animation -->
+        <div style="text-align: center; padding: 20px 0;">
+            <div id="ghost">
+                <div id="red">
+                    <div id="pupil"></div>
+                    <div id="pupil1"></div>
+                    <div id="eye"></div>
+                    <div id="eye1"></div>
+                    <div id="top0"></div>
+                    <div id="top1"></div>
+                    <div id="top2"></div>
+                    <div id="top3"></div>
+                    <div id="top4"></div>
+                    <div id="st0"></div>
+                    <div id="st1"></div>
+                    <div id="st2"></div>
+                    <div id="st3"></div>
+                    <div id="st4"></div>
+                    <div id="st5"></div>
+                    <div id="an1"></div>
+                    <div id="an2"></div>
+                    <div id="an3"></div>
+                    <div id="an4"></div>
+                    <div id="an5"></div>
+                    <div id="an6"></div>
+                    <div id="an7"></div>
+                    <div id="an8"></div>
+                    <div id="an9"></div>
+                    <div id="an10"></div>
+                    <div id="an11"></div>
+                    <div id="an12"></div>
+                    <div id="an13"></div>
+                    <div id="an14"></div>
+                    <div id="an15"></div>
+                    <div id="an16"></div>
+                    <div id="an17"></div>
+                    <div id="an18"></div>
+                </div>
+                <div id="shadow"></div>
+            </div>
+        </div>
+
+        <div class="gradient-white">
+            <a class="top" href="#top">↑ Voltar ao topo</a>
+        </div>
+    </footer>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-rain"></canvas>
+
+    <!-- Access Granted Message -->
+    <div class="access-granted" id="access-granted">
+        <div class="access-granted-text">
+            ╔══════════════════╗<br>
+            BEM-VINDO À MATRIX<br>
+            ╚══════════════════╝
+        </div>
+    </div>
+
+    <!-- Theme Toggle (Light/Hacker) -->
+    <div class="theme-toggle-container">
+        <span class="theme-toggle-tooltip" id="theme-tooltip">Hacker Mode</span>
+        <input class="theme-toggle-input" id="theme-toggle" type="checkbox" />
+        <label class="theme-toggle-label" for="theme-toggle" title="Ativar/Desativar Hacker Mode"></label>
+    </div>
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-button" id="chatbot-button" aria-label="Open chatbot">
+        <svg fill="white" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.38 0-2.68-.35-3.83-.96l-.27-.16-2.84.48.48-2.84-.16-.27C4.35 14.68 4 13.38 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4-9h-2v2h-4v-2H8v-2h2V7h4v2h2v2z"/>
+        </svg>
+    </button>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container" id="chatbot-container">
+        <div class="chatbot-header">
+            <h4>💬 Chat com Wesley</h4>
+            <button class="chatbot-close" id="chatbot-close">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chatbot-message bot">
+                Olá! Sou o assistente virtual do Wesley. Pergunte-me qualquer coisa sobre ele!
+            </div>
+        </div>
+        <div class="chatbot-suggestions" id="chatbot-suggestions">
+            <div class="chatbot-suggestion" data-question="Qual seu stack?">Stack</div>
+            <div class="chatbot-suggestion" data-question="Trabalha remoto?">Remoto?</div>
+            <div class="chatbot-suggestion" data-question="Contato?">Contato</div>
+            <div class="chatbot-suggestion" data-question="Experiência?">Experiência</div>
+            <div class="chatbot-suggestion" data-question="Projetos?">Projetos</div>
+            <div class="chatbot-suggestion" data-question="Cybersecurity?">Cybersecurity</div>
+        </div>
+        <div class="chatbot-typing" id="chatbot-typing">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="chatbot-input-area">
+            <input 
+                type="text" 
+                class="chatbot-input" 
+                id="chatbot-input" 
+                placeholder="Digite sua pergunta..."
+                autocomplete="off"
+            />
+            <button class="chatbot-send" id="chatbot-send">
+                <svg fill="white" width="20" height="20" viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Theme Toggle (Light <-> Hacker)
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeTooltip = document.getElementById('theme-tooltip');
+            const html = document.documentElement;
+            const accessGranted = document.getElementById('access-granted');
+
+            // Function to update tooltip text
+            function updateTooltip(isHacker) {
+                if (themeTooltip) {
+                    themeTooltip.textContent = isHacker ? 'Mode: Hacker' : 'Hacker Mode';
+                }
+            }
+
+            // Check for saved theme preference or default to 'light'
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', currentTheme);
+            themeToggle.checked = currentTheme === 'hacker';
+            updateTooltip(currentTheme === 'hacker');
+
+            // Initialize matrix rain if hacker mode
+            if (currentTheme === 'hacker') {
+                initMatrixRain();
+            }
+
+            themeToggle.addEventListener('change', function() {
+                const newTheme = this.checked ? 'hacker' : 'light';
+
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateTooltip(newTheme === 'hacker');
+
+                if (newTheme === 'hacker') {
+                    // Show ACCESS GRANTED
+                    accessGranted.classList.add('show');
+                    setTimeout(() => {
+                        accessGranted.classList.remove('show');
+                    }, 2000);
+                    initMatrixRain();
+                }
+            });
+
+            // Remove splash screen after animation
+            setTimeout(function() {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.style.display = 'none';
+                }
+                document.body.style.overflow = 'visible';
+            }, 4300);
+
+            // Toggle Navigation for mobile
+            const iconNav = document.querySelector('.icon-nav');
+            const nav = document.querySelector('nav');
+            
+            if (iconNav) {
+                iconNav.addEventListener('click', function() {
+                    nav.classList.toggle('active');
+                    this.classList.toggle('active');
+                });
+            }
+
+            // Projects Split Screen Interaction
+            const projectItems = document.querySelectorAll('.project-list-item');
+            const projectImage = document.getElementById('active-project-image');
+
+            projectItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    projectItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Update image
+                    const newImage = this.getAttribute('data-image');
+                    if (projectImage && newImage) {
+                        projectImage.style.opacity = '0';
+                        setTimeout(() => {
+                            projectImage.src = newImage;
+                            projectImage.onerror = function() {
+                                this.src = 'https://via.placeholder.com/800x600/333/fff?text=' + encodeURIComponent(newImage);
+                            };
+                            projectImage.style.opacity = '1';
+                        }, 300);
+                    }
+                });
+            });
+
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#top') {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    } else if (href !== '#' && href !== '') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerHeight = document.querySelector('#header').offsetHeight;
+                            const targetPosition = target.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+
+                            // Close mobile menu if open
+                            if (nav.classList.contains('active')) {
+                                nav.classList.remove('active');
+                                iconNav.classList.remove('active');
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Active section indicator
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            function setActiveLink() {
+                let current = '';
+                const scrollY = window.pageYOffset;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', setActiveLink);
+            setActiveLink();
+
+            // Add scroll animation for sections
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        
+                        // Animar elementos filhos quando a seção aparecer
+                        const children = entry.target.querySelectorAll('.about-content, .tech-icon-card');
+                        children.forEach((child, index) => {
+                            setTimeout(() => {
+                                child.style.opacity = '1';
+                                child.style.transform = 'translateY(0)';
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+            // Matrix Rain Effect
+            function initMatrixRain() {
+                const canvas = document.getElementById('matrix-rain');
+                const ctx = canvas.getContext('2d');
+
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const columns = Math.floor(canvas.width / 20);
+                const drops = Array(columns).fill(1);
+
+                const matrix = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()';
+                const characters = matrix.split('');
+
+                function draw() {
+                    if (document.documentElement.getAttribute('data-theme') !== 'hacker') {
+                        return;
+                    }
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = '#0F0';
+                    ctx.font = '15px monospace';
+
+                    for (let i = 0; i < drops.length; i++) {
+                        const text = characters[Math.floor(Math.random() * characters.length)];
+                        ctx.fillText(text, i * 20, drops[i] * 20);
+
+                        if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                            drops[i] = 0;
+                        }
+
+                        drops[i]++;
+                    }
+                }
+
+                setInterval(draw, 50);
+
+                window.addEventListener('resize', () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                });
+            }
+
+            // Initialize matrix if already in hacker mode
+            if (document.documentElement.getAttribute('data-theme') === 'hacker') {
+                initMatrixRain();
+            }
+
+            // Chatbot Logic
+            const chatbotButton = document.getElementById('chatbot-button');
+            const chatbotContainer = document.getElementById('chatbot-container');
+            const chatbotClose = document.getElementById('chatbot-close');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input');
+            const chatbotSend = document.getElementById('chatbot-send');
+            const chatbotTyping = document.getElementById('chatbot-typing');
+            const chatbotSuggestions = document.querySelectorAll('.chatbot-suggestion');
+
+            // Respostas do bot (SEM EMOJIS)
+            const botResponses = {
+                'stack': 'Meu stack principal: React, Next.js, Node.js, Python, FastAPI, PostgreSQL, Docker e muito café!',
+                'tecnologias': 'Domino: React, TypeScript, Node.js, Python, PostgreSQL, MongoDB, Docker, Git, AWS, e estou sempre aprendendo mais!',
+                'experiência': 'Trabalho com desenvolvimento há 2+ anos, focado em Full-Stack e Cybersecurity. Já desenvolvi CRMs, sistemas de automação e diversos projetos web!',
+                'remoto': '100% remoto ou onde o WiFi funcionar! Flexibilidade é chave!',
+                'contato': 'Me encontra em: wesleymr.robot@gmail.com | WhatsApp: (19) 99209-3114 | LinkedIn e GitHub também!',
+                'projetos': 'Já fiz vários! CRM Multi-tenant, Landing Pages, Calculadoras, Sistemas de Contato... Dá uma olhada na seção de Projetos acima!',
+                'linguagens': 'JavaScript, TypeScript, Python são meus favoritos. Mas também trabalho com SQL, HTML, CSS e sempre explorando novas!',
+                'banco': 'PostgreSQL é meu preferido para produção, mas também uso MySQL, MongoDB e Supabase dependendo do projeto!',
+                'react': 'React é vida! Trabalho com hooks, context, Redux quando necessário, e adoro Next.js para SSR!',
+                'python': 'Python para automação, APIs com FastAPI, scripts, IA... versátil demais!',
+                'docker': 'Containerização salva vidas! Uso Docker em todos os projetos para ambiente consistente.',
+                'disponível': 'Sim! Disponível para novos projetos e oportunidades. Vamos conversar!',
+                'preço': 'Valores variam por projeto. Me manda um email que a gente conversa sobre seu projeto específico!',
+                'horário': 'Trabalho em horário flexível, mas geralmente das 9h às 18h (GMT-3). Emergências? A gente resolve!',
+                'inglês': 'Fluente! Leio docs técnicas diariamente e consigo me comunicar tranquilamente.',
+                'cybersecurity': 'Especialista em segurança ofensiva e defensiva, análise de vulnerabilidades e hardening de aplicações.',
+                'nestjs': 'Uso NestJS para projetos enterprise que precisam de arquitetura escalável e bem estruturada.',
+                'nextjs': 'Next.js é minha escolha para aplicações React com SSR, SSG e melhor performance.',
+                'saas': 'Desenvolvi o Talents MultiOne, um SaaS de recrutamento com multi-tenancy e arquitetura robusta.',
+                'default': 'Hmm, não entendi muito bem... Tenta perguntar sobre: stack, projetos, contato, experiência ou tecnologias!'
+            };
+
+            function getResponse(question) {
+                const q = question.toLowerCase();
+                
+                if (q.includes('stack') || q.includes('tecnologia')) return botResponses.stack;
+                if (q.includes('experiência') || q.includes('experiencia') || q.includes('tempo')) return botResponses.experiência;
+                if (q.includes('remoto') || q.includes('trabalha') || q.includes('home office')) return botResponses.remoto;
+                if (q.includes('contato') || q.includes('email') || q.includes('whatsapp') || q.includes('telefone')) return botResponses.contato;
+                if (q.includes('projeto')) return botResponses.projetos;
+                if (q.includes('linguagem') || q.includes('language')) return botResponses.linguagens;
+                if (q.includes('banco') || q.includes('database') || q.includes('sql') || q.includes('postgres')) return botResponses.banco;
+                if (q.includes('react')) return botResponses.react;
+                if (q.includes('python')) return botResponses.python;
+                if (q.includes('docker')) return botResponses.docker;
+                if (q.includes('disponível') || q.includes('disponivel') || q.includes('contrata')) return botResponses.disponível;
+                if (q.includes('preço') || q.includes('preco') || q.includes('valor') || q.includes('custo')) return botResponses.preço;
+                if (q.includes('horário') || q.includes('horario') || q.includes('hora')) return botResponses.horário;
+                if (q.includes('inglês') || q.includes('ingles') || q.includes('english')) return botResponses.inglês;
+                if (q.includes('cyber') || q.includes('segurança') || q.includes('seguranca') || q.includes('security')) return botResponses.cybersecurity;
+                if (q.includes('nestjs') || q.includes('nest')) return botResponses.nestjs;
+                if (q.includes('nextjs') || q.includes('next.js')) return botResponses.nextjs;
+                if (q.includes('saas') || q.includes('talents')) return botResponses.saas;
+                
+                return botResponses.default;
+            }
+
+            function addMessage(text, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chatbot-message ${isUser ? 'user' : 'bot'}`;
+                messageDiv.textContent = text;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (!message) return;
+
+                // Add user message
+                addMessage(message, true);
+                chatbotInput.value = '';
+
+                // Show typing
+                chatbotTyping.classList.add('show');
+
+                // Simulate typing delay
+                setTimeout(() => {
+                    chatbotTyping.classList.remove('show');
+                    const response = getResponse(message);
+                    addMessage(response);
+                }, 1000 + Math.random() * 1000);
+            }
+
+            chatbotButton.addEventListener('click', () => {
+                chatbotContainer.classList.toggle('show');
+            });
+
+            chatbotClose.addEventListener('click', () => {
+                chatbotContainer.classList.remove('show');
+            });
+
+            chatbotSend.addEventListener('click', sendMessage);
+
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            chatbotSuggestions.forEach(suggestion => {
+                suggestion.addEventListener('click', () => {
+                    const question = suggestion.getAttribute('data-question');
+                    chatbotInput.value = question;
+                    sendMessage();
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
